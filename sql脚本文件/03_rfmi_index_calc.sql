@@ -26,7 +26,7 @@ SELECT
         WHEN IFNULL(o.F,0) = 0 THEN 0   -- 不逛也不买，无意向，给到0
         ELSE IFNULL(s.total_page_view,0) / o.F
     END AS friction_coefficient,
-    -- 3. 购买力分层修正：总消费金额 + 平均客单价，区分高频低价、高客单客户
+    -- 3. 购买力分层修正：总消费金额 + 平均客单价，区分区分低购买力客户和高购买力客户
     IFNULL(o.M,0) + IFNULL(o.avg_order_price,0) AS adjusted_purchase_power
 FROM customers c
 LEFT JOIN (
@@ -48,4 +48,4 @@ LEFT JOIN (
     FROM sessions
     GROUP BY customer_id
 ) s ON c.customer_id = s.customer_id;
-
+DROP TEMPORARY TABLE IF EXISTS customer_rfm_score;
