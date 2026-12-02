@@ -146,7 +146,7 @@ SQL 完成 RFMI 指标计算与客户分层后，导出明细结果到 Excel，�
 
 ## 1. 将MySQL计算后的明细结果导出至Excel
    从`customer_rfm_i_final`表导出 CSV 明细，包含客户 ID、R/F/M/I 原始指标、四分打分、客户分层标签，作为 Excel 校验数据源。
-[最终RFM分层数据集](./customer_rfm_i_final.csv)
+[RFM分层最终数据集](./customer_segment_final.csv)
    
 ## 2. 数据透视表核验指标分布、分层占比合理性
 基于MySQL输出的RFM-I客户明细数据，在Excel中制作**数据透视表**，统计各客户分层的人数与占比，校验分层结果是否符合业务常识：
